@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Pretendard:wght@400;700&display=swap');
+
+:root {
+    --bg-deep: #020408;
+    --panel-bg: #0b0f19;
+    --border: #1f293a;
+    --neon: #00f3ff;
+    --up: #c84a31;
+    --down: #1261c4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg-deep); color: #fff; font-family: 'Pretendard', sans-serif; height: 100vh; overflow: hidden; padding: 10px; }
+
+/* 레이아웃 */
+.hyper-container { max-width: 1920px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; gap: 10px; }
+
+/* 헤더 */
+.q-header { display: flex; justify-content: space-between; align-items: center; background: var(--panel-bg); border: 1px solid var(--border); padding: 0 20px; height: 60px; border-radius: 4px; }
+.brand-mod { display: flex; align-items: center; gap: 10px; }
+.brand-mod h1 { font-family: 'Rajdhani'; font-size: 22px; letter-spacing: 2px; margin: 0; }
+.sys-info { font-size: 11px; color: #666; }
+.blink { color: #0f0; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* 심리 게이지 */
+.sentiment-box { width: 200px; text-align: right; }
+.sent-bar-bg { width: 100%; height: 4px; background: #333; margin-bottom: 5px; }
+.sent-bar-fill { height: 100%; background: linear-gradient(90deg, var(--down), #0f0, var(--up)); transition: width 0.5s; }
+.sent-val { font-size: 11px; font-weight: bold; }
+
+/* 그리드 */
+.core-grid { display: grid; grid-template-columns: 1fr 350px; gap: 10px; flex: 1; min-height: 0; }
+.sector { display: flex; flex-direction: column; gap: 10px; }
+
+/* 메인 섹터 */
+.main-sector { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 4px; position: relative; }
+.sector-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.2); }
+select { background: #000; color: #fff; border: 1px solid #333; padding: 5px; font-weight: bold; }
+.live-ticker { font-size: 20px; font-weight: bold; font-family: 'Rajdhani'; }
+
+/* [핵심] 차트 영역 강제 확보 */
+.chart-view { flex: 1; width: 100%; background: #000; min-height: 300px; position: relative; }
+
+.control-deck { height: 70px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; background: rgba(0,0,0,0.3); }
+.wallet-stat .lbl { font-size: 10px; color: #888; }
+.wallet-stat .val { font-size: 24px; font-weight: bold; color: var(--neon); font-family: 'Rajdhani'; }
+
+.btn-hyper { background: rgba(0, 243, 255, 0.1); border: 1px solid var(--neon); color: var(--neon); padding: 10px 30px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.btn-hyper:hover { background: var(--neon); color: #000; }
+.btn-hyper.active { border-color: #ff3333; color: #ff3333; background: rgba(255,0,0,0.1); }
+
+/* 데이터 섹터 */
+.sub-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; }
+.sub-head { padding: 8px 10px; font-size: 11px; font-weight: bold; background: #121721; border-bottom: 1px solid var(--border); color: #888; }
+
+.depth-panel { height: 180px; }
+.depth-wrapper { flex: 1; position: relative; background: #05070a; }
+#depth-chart { width: 100%; height: 100%; }
+.depth-labels { position: absolute; bottom: 5px; width: 100%; display: flex; justify-content: space-between; padding: 0 10px; font-size: 10px; pointer-events: none; }
+
+.whale-panel { flex: 1; min-height: 0; }
+.feed-box { flex: 1; overflow: hidden; font-size: 11px; background: #05070a; }
+.feed-row { display: flex; justify-content: space-between; padding: 3px 10px; border-bottom: 1px solid #111; }
+.feed-row.buy { color: var(--up); }
+.feed-row.sell { color: var(--down); }
+
+.log-panel { height: 180px; }
+.log-box { flex: 1; padding: 10px; overflow-y: auto; font-family: monospace; font-size: 11px; background: #000; color: #aaa; }
+.log-entry { margin-bottom: 3px; }
+.log-sys { color: var(--neon); }
+.log-buy { color: var(--up); }
+.log-sell { color: var(--down); }
+
+/* 로딩 */
+.overlay { position: fixed; inset: 0; background: #05070a; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s; }
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.scanner { width: 100%; height: 2px; background: var(--neon); box-shadow: 0 0 20px var(--neon); animation: scan 1s infinite alternate; }
+.loading-text { margin-top: 20px; font-family: 'Rajdhani'; font-size: 20px; color: var(--neon); letter-spacing: 3px; }
+@keyframes scan { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 모바일 */
+@media (max-width: 1024px) {
+    body { overflow-y: auto; height: auto; }
+    .core-grid { grid-template-columns: 1fr; display: flex; flex-direction: column; }
+    .main-sector { height: 500px; }
+    .data-sector { height: auto; gap: 10px; }
+    .depth-panel, .whale-panel, .log-panel { height: 250px; }
+}

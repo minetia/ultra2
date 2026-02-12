@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEXUS HYPERCORE</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.0.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hyper-container">
+        <header class="q-header">
+            <div class="brand-mod">
+                <i class="fas fa-biohazard fa-spin" style="color:#00f3ff; font-size:1.5rem;"></i>
+                <div>
+                    <h1>NEXUS HYPERCORE</h1>
+                    <div class="sys-info">SYSTEM: <span class="blink">ONLINE</span></div>
+                </div>
+            </div>
+            
+            <div class="sentiment-box">
+                <div class="sent-bar-bg">
+                    <div id="sent-fill" class="sent-bar-fill" style="width: 50%;"></div>
+                </div>
+                <div id="sent-text" class="sent-val">MARKET READY</div>
+            </div>
+        </header>
+
+        <div class="core-grid">
+            <div class="sector main-sector">
+                <div class="sector-head">
+                    <select id="target-coin" onchange="changeCore(this.value)">
+                        <option value="KRW-BTC">비트코인 (BTC)</option>
+                        <option value="KRW-ETH">이더리움 (ETH)</option>
+                        <option value="KRW-XRP">리플 (XRP)</option>
+                        <option value="KRW-SOL">솔라나 (SOL)</option>
+                        <option value="KRW-DOGE">도지코인 (DOGE)</option>
+                        <option value="KRW-ZRX">제로엑스 (ZRX)</option>
+                    </select>
+                    <div class="live-ticker">
+                        <span id="ticker-price">Loading...</span>
+                        <span id="ticker-change">0.00%</span>
+                    </div>
+                </div>
+                
+                <div id="chart-container" class="chart-view"></div>
+                
+                <div class="control-deck">
+                    <div class="wallet-stat">
+                        <div class="lbl">TOTAL EQUITY</div>
+                        <div id="core-balance" class="val">50,000,000</div>
+                    </div>
+                    <button id="btn-hyper" onclick="toggleHyper()" class="btn-hyper">
+                        <i class="fas fa-power-off"></i> START ENGINE
+                    </button>
+                </div>
+            </div>
+
+            <div class="sector data-sector">
+                <div class="sub-panel depth-panel">
+                    <div class="sub-head"><i class="fas fa-list"></i> ORDERBOOK</div>
+                    <div class="depth-wrapper">
+                        <canvas id="depth-chart"></canvas>
+                        <div class="depth-labels">
+                            <span style="color:#cf304a">매수벽</span>
+                            <span style="color:#1261c4">매도벽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-panel whale-panel">
+                    <div class="sub-head"><i class="fas fa-bolt"></i> REAL-TIME TRADES</div>
+                    <div id="trade-feed" class="feed-box"></div>
+                </div>
+
+                <div class="sub-panel log-panel">
+                    <div class="sub-head"><i class="fas fa-brain"></i> AI LOGS</div>
+                    <div id="ai-log" class="log-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="overlay">
+        <div class="scanner"></div>
+        <div class="loading-text">SYSTEM BOOTING...</div>
+    </div>
+
+    <script src="simulator.js"></script>
+</body>
+</html>
